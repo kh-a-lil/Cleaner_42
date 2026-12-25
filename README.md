@@ -1,13 +1,13 @@
 # Cleaner_42
 
-**Cleaner_42** script is linked to `cclean` command/program, and it's cleaning:
- - the Trash contents.
- - 42 caches from Library and Home directories.
- - Chrome Caches.
- - VSCode Caches and its workspaces cache storage.
- - Social Media Apps Caches, like Slack and Discord.
- - FileSystems which are located in browsers profiles directories, such as Chrome and Chromium.
- - Some other type of caches.
+**Cleaner_42** (`cclean`) is a Linux-only storage cleaner for 42/1337 cluster machines. It cleans both native (`~/.config`, `~/.mozilla`) and Flatpak (`~/.var/app`) app caches without touching important user data:
+ - Trash contents and temporary user files in `/tmp`
+ - 42/shell caches (`~/.42*`, `~/.zcompdump*`)
+ - General `~/.cache` and package manager caches (npm, yarn, cargo, gem)
+ - Native (`~/.config`, `~/.mozilla`) and Flatpak (`~/.var/app`) browser caches (Firefox, Chrome, Brave) — keeping bookmarks, logins, and history intact
+ - VS Code caches — keeping extensions, settings, and workspaces intact
+ - Social & media app caches (Discord, Slack, Spotify)
+ - Thumbnails, Docker user caches, and Piscine leftovers
 
 ## How to install ?
 
@@ -22,12 +22,19 @@
 
 Options:
 
-`-p`, `--print`: print file paths as they are cleaned by the script
+- `-p`, `--print`: print the size of each directory/file cleaned
+- `-n`, `--dry-run`: preview what would be cleaned without deleting anything
+- `-h`, `--help`: show help message
 
 ## How to update ?
 
-1. First : Run this command `cclean update`
-2. Last  : Enjoy ;)
+Run:
+
+```bash
+cclean update
+```
+
+This pulls the latest `LinuxCleaner_42.sh` from `https://github.com/kh-a-lil/Cleaner_42`.
 
 ## Screenshots
 
@@ -35,11 +42,6 @@ Options:
 <img src="https://github.com/su-omb/Cleaner_42/blob/master/cclean_update.png" width="800" />
 <img src="https://github.com/su-omb/Cleaner_42/blob/master/cclean_print.png" width="800" />
 
-
 ## Note :
 
-Please, report any bug happening with you while installing or running the command
-
-Contact me on 42 slack **@obouykou** or post an issue here on Github
-
-42login : obouykou
+Originally created by **@obouykou** and updated for Linux by **@aaammari**.

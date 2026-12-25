@@ -13,40 +13,16 @@ sleep 2
 #update
 git pull &>/dev/null
 
-# Detect Operating System
-detect_os() {
-    if [[ "$OSTYPE" == "darwin"* ]]; then
-        echo "macOS"
-    elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
-        echo "Linux"
-    else
-        echo "Unknown"
-    fi
-}
+# Detect Operating System (Linux only)
+if [[ "$OSTYPE" != "linux-gnu"* ]]; then
+	echo -e "\033[31m -- Unsupported Operating System: $OSTYPE --\033[0m"
+	echo -e "\033[33m -- This cleaner supports Linux only --\033[0m"
+	exit 1
+fi
 
-OS=$(detect_os)
-echo -e "\033[36m -- Detected Operating System: $OS --\033[0m\n"
-
-# Set the appropriate cleaner script based on OS
-case $OS in
-    "macOS")
-        CLEANER_SCRIPT="Cleaner_42.sh"
-        CLEANER_NAME="macOS Cleaner"
-        ;;
-    "Linux")
-        CLEANER_SCRIPT="LinuxCleaner_42.sh"
-        CLEANER_NAME="Linux Cleaner"
-        ;;
-	"Unknown")
-		echo -e "\033[31m -- Unsupported Operating System: $OS --\033[0m"
-		echo -e "\033[33m -- Please run this script on macOS or Linux --\033[0m"
-		exit 1
-		;;
-	*)
-		echo -e "\033[31m -- Unknown OS type detected! Exiting... --\033[0m"
-		exit 1
-		;;
-esac
+CLEANER_SCRIPT="LinuxCleaner_42.sh"
+CLEANER_NAME="Linux Cleaner"
+echo -e "\033[36m -- Detected Operating System: Linux --\033[0m\n"
 
 echo -e "\033[32m -- Installing $CLEANER_NAME ($CLEANER_SCRIPT) --\033[0m\n"
 
@@ -68,7 +44,7 @@ fi
 # Check if the appropriate cleaner script exists
 if [ ! -f "./$CLEANER_SCRIPT" ]; then
 	echo -e "\033[31m\n -- Error: $CLEANER_SCRIPT not found in current directory! --\033[0m"
-	echo -e "\033[33m -- Please make sure you have the correct cleaner script for $OS --\033[0m"
+	echo -e "\033[33m -- Please make sure you have the correct cleaner script for Linux --\033[0m"
 	exit 1
 fi
 
@@ -77,17 +53,15 @@ while true; do
 
 	echo "cclean program/command removes: "
 	sleep 0.2
-	echo "  - the Trash contents."
+	echo "  - Trash contents and temporary user files in /tmp."
 	sleep 0.2
-	echo "  - 42 caches from Library and Home directories."
+	echo "  - 42/shell caches (~/.42*, ~/.zcompdump*) and general ~/.cache / package manager caches."
 	sleep 0.2
-	echo "  - Chrome Caches."
+	echo "  - Native (~/.config, ~/.mozilla) and Flatpak (~/.var/app) browser caches (Firefox, Chrome, Brave) — keeping bookmarks, logins, and history intact."
 	sleep 0.2
-	echo "  - VSCode Caches and its workspaces cache storage."
+	echo "  - VS Code caches — keeping extensions, settings, and workspaces intact."
 	sleep 0.2
-	echo "  - Social Media Apps Caches, like Slack and Discord."
-	sleep 0.2
-	echo "  - FileSystems which are located in browsers profiles directories, such as Chrome and Chromium."
+	echo "  - Social & media app caches (Discord, Slack, Spotify)."
 	sleep 0.2
 	echo -en "\n\033[33mDo you really want to install this program ? \033[0m\0"
 	read -r yn
